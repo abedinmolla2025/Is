@@ -1,138 +1,117 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Moon, Sunrise, Sun, Sunset, CloudMoon, MapPin, ChevronRight, BookOpen, Quote, Compass } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { format } from "date-fns";
 import { Link } from "wouter";
-import bgPattern from "@assets/generated_images/subtle_islamic_geometric_pattern_background.png";
+
+// Import generated assets (placeholder paths until generation completes)
+import prayingManImg from "@assets/generated_images/3d_muslim_man_praying_illustration.png";
+import quranIcon from "@assets/generated_images/3d_green_quran_icon.png";
+import azkarIcon from "@assets/generated_images/3d_praying_hands_azkar_icon.png";
+import nearbyIcon from "@assets/generated_images/3d_location_pin_icon.png";
+import qiblaIcon from "@assets/generated_images/3d_qibla_compass_icon.png";
+import tasbihIcon from "@assets/generated_images/3d_tasbih_beads_icon.png";
+import trackerIcon from "@assets/generated_images/3d_calendar_tracker_icon.png";
 
 export default function Home() {
-  const [timeLeft, setTimeLeft] = useState("01:23:45");
+  const hijriDate = "Jumada II 21, 1447 AH";
+  const currentTime = "4:49";
+  const period = "AM";
+  const nextPrayerCountdown = "05 : 09 : 43";
+  const currentPrayer = "Fajr";
 
-  // Mock Hijri Date
-  const hijriDate = "14 Ramadan, 1445";
-
-  // Mock Next Prayer
-  const nextPrayer = {
-    name: "Asr",
-    time: "15:45",
-  };
+  const quickActions = [
+    { label: "Quran", icon: quranIcon, href: "/quran" },
+    { label: "Azkar", icon: azkarIcon, href: "/quran" }, // Using Quran for now
+    { label: "Nearby", icon: nearbyIcon, href: "/qibla" }, // Using Qibla for now
+    { label: "Qibla", icon: qiblaIcon, href: "/qibla" },
+    { label: "Tasbih", icon: tasbihIcon, href: "/tracker" },
+    { label: "Tracker", icon: trackerIcon, href: "/tracker" },
+  ];
 
   return (
-    <div className="relative min-h-screen">
-       {/* Background Pattern */}
-       <div 
-        className="absolute inset-0 opacity-5 pointer-events-none z-0"
-        style={{ 
-          backgroundImage: `url(${bgPattern})`, 
-          backgroundSize: '300px'
-        }}
-      />
+    <div className="min-h-screen bg-background pb-24">
+      
+      {/* Main Container */}
+      <div className="px-4 pt-4 space-y-6">
 
-      {/* Header / Hero Section */}
-      <header className="relative bg-primary text-primary-foreground pt-12 pb-24 px-6 rounded-b-[2.5rem] shadow-xl overflow-hidden z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/90 to-emerald-800/90 z-0" />
-        <div 
-          className="absolute inset-0 opacity-10 mix-blend-overlay z-0" 
-          style={{ backgroundImage: `url(${bgPattern})`, backgroundSize: '150px' }}
-        />
-        
-        <div className="relative z-10 flex justify-between items-start mb-6">
-          <div>
-            <p className="text-emerald-100 text-sm font-medium">{hijriDate}</p>
-            <h1 className="text-2xl font-bold font-sans mt-1">{format(new Date(), "EEEE, d MMMM")}</h1>
-          </div>
-          <Button variant="ghost" size="icon" className="text-emerald-100 hover:bg-emerald-700/50 rounded-full">
-            <MapPin className="w-5 h-5" />
-          </Button>
-        </div>
+        {/* Hero Card */}
+        <div className="relative w-full aspect-[4/3] sm:aspect-[2/1] bg-[#00C853] rounded-[2rem] overflow-hidden shadow-xl text-white">
+           {/* Background Elements (if any) */}
+           <div className="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none">
+              {/* Optional pattern overlay */}
+           </div>
 
-        <div className="relative z-10 flex flex-col items-center justify-center text-center mt-4">
-          <p className="text-emerald-200 text-sm font-medium tracking-wide uppercase">Next Prayer: {nextPrayer.name}</p>
-          <div className="text-6xl font-bold tracking-tight my-2 tabular-nums">
-            {nextPrayer.time}
-          </div>
-          <p className="text-emerald-100 text-xs">- {timeLeft} -</p>
-        </div>
-      </header>
-
-      {/* Main Content overlap */}
-      <div className="relative z-20 -mt-16 px-6 space-y-6 pb-24">
-        
-        {/* Quick Actions Grid */}
-        <div className="grid grid-cols-4 gap-4">
-          {[
-            { label: "Quran", icon: BookOpen, color: "bg-orange-100 text-orange-600", href: "/quran" },
-            { label: "Qibla", icon: Compass, color: "bg-blue-100 text-blue-600", href: "/qibla" },
-            { label: "Tasbih", icon: Sunrise, color: "bg-purple-100 text-purple-600", href: "/tracker" },
-            { label: "Names", icon: Moon, color: "bg-emerald-100 text-emerald-600", href: "/names" },
-          ].map((item, i) => (
-            <Link key={item.label} href={item.href || "/"}>
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="flex flex-col items-center gap-2 cursor-pointer"
-              >
-                <div className={`w-14 h-14 rounded-2xl ${item.color} flex items-center justify-center shadow-sm hover:shadow-md transition-shadow`}>
-                  <item.icon className="w-6 h-6" />
-                </div>
-                <span className="text-xs font-medium text-muted-foreground">{item.label}</span>
-              </motion.div>
-            </Link>
-          ))}
-        </div>
-
-        {/* Daily Verse / Dua Card */}
-        <Card className="border-none shadow-md overflow-hidden group">
-          <CardContent className="p-0 relative">
-             <div className="absolute top-0 right-0 p-4 opacity-10">
-                <BookOpen className="w-24 h-24 text-primary" />
-             </div>
-             <div className="p-6">
-                <div className="flex justify-between items-center mb-4">
-                  <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Ayah of the Day</h3>
-                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 rounded-full">
-                    <ChevronRight className="w-4 h-4" />
-                  </Button>
-                </div>
-                <p className="font-arabic text-2xl text-right leading-loose mb-4 text-foreground/90">
-                  فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا
-                </p>
-                <p className="text-sm text-muted-foreground italic mb-2">
-                  "For indeed, with hardship [will be] ease."
-                </p>
-                <p className="text-xs font-medium text-primary">- Surah Ash-Sharh [94:5]</p>
-             </div>
-          </CardContent>
-        </Card>
-
-        {/* Prayer Times List (Preview) */}
-        <div className="bg-white dark:bg-card rounded-2xl shadow-sm border border-border/50 overflow-hidden">
-          <div className="p-4 border-b border-border/50 flex justify-between items-center">
-             <h3 className="font-semibold text-foreground">Prayer Times</h3>
-             <Link href="/prayer-times">
-               <Button variant="link" size="sm" className="h-auto p-0 text-xs text-primary">View Full Schedule</Button>
-             </Link>
-          </div>
-          <div className="divide-y divide-border/50">
-             {[
-               { name: "Fajr", time: "04:30", icon: CloudMoon },
-               { name: "Dhuhr", time: "12:15", icon: Sun },
-               { name: "Asr", time: "15:45", icon: Sun, active: true },
-               { name: "Maghrib", time: "18:20", icon: Sunset },
-               { name: "Isha", time: "19:45", icon: Moon },
-             ].map((prayer) => (
-               <div key={prayer.name} className={`flex items-center justify-between p-4 ${prayer.active ? 'bg-primary/5' : ''}`}>
-                 <div className="flex items-center gap-3">
-                   <prayer.icon className={`w-5 h-5 ${prayer.active ? 'text-primary' : 'text-muted-foreground'}`} />
-                   <span className={`font-medium ${prayer.active ? 'text-primary' : 'text-foreground'}`}>{prayer.name}</span>
+           {/* Content */}
+           <div className="relative z-10 p-6 h-full flex flex-col justify-between">
+              
+              {/* Top Row */}
+              <div className="flex justify-between items-start">
+                 <p className="text-sm font-medium opacity-90">{hijriDate}</p>
+                 <div className="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold">
+                    Wemu
                  </div>
-                 <span className={`font-mono font-medium ${prayer.active ? 'text-primary' : 'text-muted-foreground'}`}>{prayer.time}</span>
-               </div>
-             ))}
-          </div>
+              </div>
+
+              {/* Middle Section */}
+              <div className="flex-1 flex flex-col justify-center mt-4">
+                 <div className="flex items-center gap-2 mb-1">
+                    <span className="text-2xl font-bold">{currentPrayer}</span>
+                    <span className="opacity-80">Before Sunrise</span>
+                 </div>
+                 
+                 <div className="flex items-baseline gap-2">
+                    <span className="text-6xl font-bold tracking-tight">{currentTime}</span>
+                    <span className="text-xl font-medium opacity-80">{period}</span>
+                 </div>
+
+                 <p className="mt-2 text-sm font-medium opacity-90">
+                    Next prayer in {nextPrayerCountdown}
+                 </p>
+              </div>
+
+              {/* Bottom Row */}
+              <div className="flex justify-between items-end mt-4">
+                 <span className="text-sm font-medium opacity-90 mb-2">Tap to view more prayer times</span>
+                 <Link href="/prayer-times">
+                    <Button size="icon" className="rounded-full bg-white/20 hover:bg-white/30 text-white w-10 h-10 border border-white/30">
+                       <ArrowRight className="w-5 h-5" />
+                    </Button>
+                 </Link>
+              </div>
+           </div>
+
+           {/* 3D Illustration Positioned Absolute Right */}
+           <div className="absolute bottom-0 right-0 w-1/2 h-4/5 pointer-events-none flex items-end justify-end">
+              <img 
+                 src={prayingManImg} 
+                 alt="Praying Man" 
+                 className="object-contain h-full w-full object-bottom transform translate-x-4 translate-y-4"
+              />
+           </div>
+        </div>
+
+        {/* Quick Actions Grid */}
+        <div className="grid grid-cols-4 sm:grid-cols-6 gap-y-6 gap-x-4 pt-4">
+           {quickActions.map((action, i) => (
+              <Link key={action.label} href={action.href}>
+                 <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    className="flex flex-col items-center gap-2 cursor-pointer group"
+                 >
+                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center transition-transform group-hover:scale-105">
+                       <img 
+                          src={action.icon} 
+                          alt={action.label} 
+                          className="w-full h-full object-contain drop-shadow-md"
+                       />
+                    </div>
+                    <span className="text-xs font-medium text-gray-700 dark:text-gray-300">{action.label}</span>
+                 </motion.div>
+              </Link>
+           ))}
         </div>
 
       </div>

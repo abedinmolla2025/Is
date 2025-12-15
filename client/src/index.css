@@ -49,11 +49,11 @@
   --radius: 0.75rem;
 }
 
-/* LIGHT MODE - Serene Islamic Theme */
+/* LIGHT MODE - Vibrant Islamic Theme */
 :root {
-  /* Emerald Green & Gold Palette */
-  --background: 120 20% 97%; /* Soft greenish white */
-  --foreground: 160 40% 10%; /* Deep green-black */
+  /* Updated to match the vibrant green in the screenshot */
+  --background: 0 0% 100%; /* White background */
+  --foreground: 160 40% 10%;
   
   --card: 0 0% 100%;
   --card-foreground: 160 40% 10%;
@@ -61,26 +61,27 @@
   --popover: 0 0% 100%;
   --popover-foreground: 160 40% 10%;
   
-  --primary: 155 55% 45%; /* Serene Emerald */
+  /* Vibrant Green from Screenshot (approx #00C853) */
+  --primary: 145 100% 39%; 
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 40 80% 90%; /* Soft Gold/Cream */
-  --secondary-foreground: 30 60% 30%; /* Dark Gold/Brown */
+  --secondary: 40 80% 90%;
+  --secondary-foreground: 30 60% 30%;
   
-  --muted: 120 10% 90%;
+  --muted: 120 10% 96%;
   --muted-foreground: 160 10% 40%;
   
-  --accent: 155 30% 90%; /* Light Green Tint */
-  --accent-foreground: 155 60% 30%;
+  --accent: 145 30% 90%;
+  --accent-foreground: 145 100% 30%;
   
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
   
-  --border: 120 10% 88%;
-  --input: 120 10% 88%;
-  --ring: 155 55% 45%;
+  --border: 120 10% 90%;
+  --input: 120 10% 90%;
+  --ring: 145 100% 39%;
   
-  --chart-1: 155 55% 45%;
+  --chart-1: 145 100% 39%;
   --chart-2: 40 90% 50%;
   --chart-3: 180 40% 50%;
   --chart-4: 200 60% 60%;
@@ -88,7 +89,7 @@
 }
 
 .dark {
-  --background: 160 40% 5%; /* Very dark green */
+  --background: 160 40% 5%;
   --foreground: 120 20% 95%;
   
   --card: 160 35% 8%;
@@ -97,7 +98,7 @@
   --popover: 160 35% 8%;
   --popover-foreground: 120 20% 95%;
   
-  --primary: 155 55% 55%; /* Lighter Emerald for dark mode */
+  --primary: 145 80% 45%;
   --primary-foreground: 160 40% 5%;
   
   --secondary: 160 25% 15%;
@@ -114,9 +115,9 @@
   
   --border: 160 25% 20%;
   --input: 160 25% 20%;
-  --ring: 155 55% 55%;
+  --ring: 145 80% 45%;
   
-  --chart-1: 155 55% 55%;
+  --chart-1: 145 80% 45%;
   --chart-2: 40 90% 60%;
   --chart-3: 180 40% 60%;
   --chart-4: 200 60% 70%;
