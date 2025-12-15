@@ -11,6 +11,8 @@ import PrayerTimes from "@/pages/PrayerTimes";
 import Qibla from "@/pages/Qibla";
 import NotFound from "@/pages/not-found";
 
+import Names from "@/pages/Names";
+
 function Router() {
   return (
     <MobileLayout>
@@ -21,6 +23,7 @@ function Router() {
         <Route path="/prayer-times" component={PrayerTimes} />
         <Route path="/qibla" component={Qibla} />
         <Route path="/tracker" component={Tasbih} /> 
+        <Route path="/names" component={Names} />
         
         <Route component={NotFound} />
       </Switch>

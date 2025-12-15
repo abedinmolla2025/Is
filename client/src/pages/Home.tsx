@@ -11,7 +11,7 @@ import azkarIcon from "@assets/generated_images/high_quality_3d_praying_hands_ic
 import nearbyIcon from "@assets/generated_images/high_quality_3d_map_pin_icon.png";
 import qiblaIcon from "@assets/generated_images/high_quality_3d_qibla_compass_icon.png";
 import tasbihIcon from "@assets/generated_images/high_quality_3d_tasbih_beads_icon.png";
-import trackerIcon from "@assets/generated_images/high_quality_3d_tracker_clipboard_icon.png";
+import namesIcon from "@assets/generated_images/high_quality_3d_muslim_kids_names_icon.png";
 
 export default function Home() {
   const hijriDate = "Jumada II 21, 1447 AH";
@@ -26,7 +26,7 @@ export default function Home() {
     { label: "Nearby", icon: nearbyIcon, href: "/qibla" }, 
     { label: "Qibla", icon: qiblaIcon, href: "/qibla" },
     { label: "Tasbih", icon: tasbihIcon, href: "/tracker" },
-    { label: "Tracker", icon: trackerIcon, href: "/tracker" },
+    { label: "Names", icon: namesIcon, href: "/names" },
   ];
 
   return (
@@ -45,7 +45,7 @@ export default function Home() {
               <div className="flex justify-between items-start mb-6">
                  <p className="text-sm font-medium opacity-90 tracking-wide">{hijriDate}</p>
                  <div className="bg-[#00E676] px-3 py-1 rounded-full text-xs font-bold tracking-wide shadow-sm">
-                    Wemu
+                    NOOR
                  </div>
               </div>
 
