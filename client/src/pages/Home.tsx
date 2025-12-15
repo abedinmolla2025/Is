@@ -107,7 +107,7 @@ export default function Home() {
                     transition={{ delay: i * 0.05, type: "spring", stiffness: 300, damping: 20 }}
                     className="flex flex-col items-center gap-3 cursor-pointer group"
                  >
-                    <div className="relative w-[72px] h-[72px] bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-md">
+                    <div className="relative w-[72px] h-[72px] bg-white rounded-2xl shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-slate-50 flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_8px_20px_rgba(0,0,0,0.12)]">
                        <img 
                           src={action.icon} 
                           alt={action.label} 
