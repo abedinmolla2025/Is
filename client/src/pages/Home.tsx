@@ -6,12 +6,12 @@ import { Link } from "wouter";
 
 // Import generated assets
 import prayingManImg from "@assets/generated_images/3d_muslim_man_praying_on_green_background.png";
-import quranIcon from "@assets/generated_images/3d_green_quran_icon.png";
-import azkarIcon from "@assets/generated_images/3d_praying_hands_azkar_icon.png";
-import nearbyIcon from "@assets/generated_images/3d_location_pin_icon.png";
-import qiblaIcon from "@assets/generated_images/3d_qibla_compass_icon.png";
-import tasbihIcon from "@assets/generated_images/3d_tasbih_beads_icon.png";
-import trackerIcon from "@assets/generated_images/3d_calendar_tracker_icon.png";
+import quranIcon from "@assets/generated_images/high_quality_3d_quran_on_stand_icon.png";
+import azkarIcon from "@assets/generated_images/high_quality_3d_praying_hands_icon.png";
+import nearbyIcon from "@assets/generated_images/high_quality_3d_map_pin_icon.png";
+import qiblaIcon from "@assets/generated_images/high_quality_3d_qibla_compass_icon.png";
+import tasbihIcon from "@assets/generated_images/high_quality_3d_tasbih_beads_icon.png";
+import trackerIcon from "@assets/generated_images/high_quality_3d_tracker_clipboard_icon.png";
 
 export default function Home() {
   const hijriDate = "Jumada II 21, 1447 AH";
@@ -30,13 +30,13 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-white pb-24 font-sans">
+    <div className="min-h-screen bg-slate-50 pb-24 font-sans">
       
       {/* Main Container */}
       <div className="px-4 pt-4 space-y-8">
 
         {/* Hero Card */}
-        <div className="relative w-full bg-[#00C853] rounded-[2rem] overflow-hidden shadow-sm text-white h-[280px]">
+        <div className="relative w-full bg-[#00C853] rounded-[2rem] overflow-hidden shadow-lg shadow-green-500/20 text-white h-[280px]">
            
            {/* Content Wrapper */}
            <div className="relative z-20 p-6 h-full flex flex-col">
@@ -98,23 +98,23 @@ export default function Home() {
         </div>
 
         {/* Quick Actions Grid */}
-        <div className="grid grid-cols-4 gap-y-8 gap-x-2">
+        <div className="grid grid-cols-4 gap-y-8 gap-x-4">
            {quickActions.map((action, i) => (
               <Link key={action.label} href={action.href}>
                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: i * 0.05, type: "spring", stiffness: 300, damping: 20 }}
                     className="flex flex-col items-center gap-3 cursor-pointer group"
                  >
-                    <div className="relative w-14 h-14 flex items-center justify-center transition-transform group-hover:scale-105">
+                    <div className="relative w-[72px] h-[72px] bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-md">
                        <img 
                           src={action.icon} 
                           alt={action.label} 
-                          className="w-full h-full object-contain drop-shadow-sm"
+                          className="w-14 h-14 object-contain drop-shadow-sm transform transition-transform group-hover:rotate-3"
                        />
                     </div>
-                    <span className="text-xs font-medium text-gray-800 tracking-tight">{action.label}</span>
+                    <span className="text-sm font-medium text-slate-700 tracking-tight group-hover:text-primary transition-colors">{action.label}</span>
                  </motion.div>
               </Link>
            ))}
